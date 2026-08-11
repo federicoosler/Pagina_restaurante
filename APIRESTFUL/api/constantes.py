@@ -28,8 +28,8 @@ URL_VALIDAR_RESERVA="https://extruding-headroom-resonate.ngrok-free.dev/reservas
 SMTP_SERVER="smtp.gmail.com"
 SMTP_PORT=465
 
-SMTP_EMAIL="noreply.reservas.app@gmail.com"
-SMTP_PASSWORD="dqtt pwep ymnu lrii "
+SMTP_EMAIL=os.getenv("SMTP_EMAIL")
+SMTP_PASSWORD=os.getenv("SMTP_PASSWORD")
 
 #Horarios fijos en que se pueden hacer la reserva (18-23hs)
 HORARIOS_PARA_RESERVAR = ["18:00","19:00","20:00","21:00","22:00","23:00"]

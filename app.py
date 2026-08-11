@@ -13,7 +13,9 @@ from services.servicios_extra import obtener_servicios_extra
 app = Flask(__name__) 
 # Carpeta donde se guardan las imágenes
 app.config['UPLOAD_FOLDER'] = os.path.join('static', 'img')
-app.secret_key = "dev-secret-key-123"
+app.secret_key = os.getenv('FLASK_SECRET_KEY')
+if not app.secret_key:
+    raise ValueError("Falta definir FLASK_SECRET_KEY en las variables de entorno")
 
 app.register_blueprint(servicios_extra_bp)
 app.register_blueprint(dashboard_bp)

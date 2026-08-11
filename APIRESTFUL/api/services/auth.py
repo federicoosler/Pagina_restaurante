@@ -18,9 +18,11 @@ from api.validators.auth import (
 )
 
 
-JWT_SECRET = os.environ.get('JWT_SECRET', 'dev-secret-cambiar-en-produccion')
+JWT_SECRET = os.getenv('JWT_SECRET')
+if not JWT_SECRET:
+    raise ValueError("Falta definir JWT_SECRET en las variables de entorno")
 JWT_ALGORITHM = 'HS256'
-JWT_EXP_HORAS = int(os.environ.get('JWT_EXP_HORAS', '8'))
+JWT_EXP_HORAS = int(os.getenv('JWT_EXP_HORAS', '8'))
 
 
 def hashear_password(password):
